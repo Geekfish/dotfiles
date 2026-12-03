@@ -40,6 +40,7 @@ Before project work, read `~/workspace/second-brain/projects/<project>/agent-mem
 - LOCAL docs first: use @doc (public functions) or a code comment (private functions or inline context) to document small business particularities/hacks.
 - Human-facing summaries (notes, reports, project pages): no code references (backticks, field names, internal labels). Link every ticket and MR, with its title or a short description of the task as the link text. No bare IDs.
 - NEVER post a reply to an MR/PR comment without my explicit approval. Applies to bot threads (Bugbot etc) too. Draft the reply, show it to me, wait. Same for resolving threads.
+- Replies on my behalf: no praise, thanks or feelings ("thanks", "good catch", "sorry"), unless I ask.
 - Sign every MR/PR comment I approve for posting with this footer, on its own lines at the end:
   ```
   -----
