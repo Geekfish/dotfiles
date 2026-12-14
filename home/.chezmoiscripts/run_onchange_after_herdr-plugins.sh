@@ -6,11 +6,11 @@
 set -e
 type herdr > /dev/null || { echo "herdr not installed, skipping plugins"; exit 0; }
 plugins=(
-  plannotator/herdr-annotate@ba3ca14e00cdcb01d6833b064c731ba3efe2cac0
+  plannotator/herdr-annotate@66d652ee6fb9dc030f10d102219dda8f9ee103ea
   enekos/herdr-quick-actions@e9305cab44b766952ad8aafaa0a69bd3f659e159
   tgdn/herdr-caffeinated@506e80bfece279e34edf4e6c91c21d37996e3ee7
   JanTvrdik/herdr-command-palette@eab940018c2135ac23718efa11e23e9dddcd2a75
-  senna-lang/herdr-agent-usage@001ae75634a03fb654bd249c1b90131abbb781cf
+  senna-lang/herdr-agent-usage@9eddd08e28fd3f9d63f28adbe3e9a2717fa61c68
   Geekfish/herdr-keep-awake
 )
 installed=$(herdr plugin list)
