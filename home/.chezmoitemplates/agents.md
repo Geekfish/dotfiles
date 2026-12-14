@@ -29,15 +29,33 @@ Use literal words. Use the plain name of a thing ("violation", "error"), not too
 
 Before project work, read `~/workspace/second-brain/projects/<project>/agent-memory.md` if it exists. `<project>` is the name of the main repository folder, also in a worktree.
 
+## Code comments
+
+Default: no comment. Names, types and module boundaries should make the behaviour clear.
+
+- **Change the code first.** Before you add a comment, try one of these:
+  - Rename the thing.
+  - Extract a function whose name says what the comment would say.
+  - Enforce the rule with a pattern, guard, type or constraint.
+  - Write a test named after the behaviour.
+- **Where the "why" lives:**
+  - **Long-term why** (design, rules, trade-offs that outlive the change): project docs, or the `@moduledoc`/`@doc` of the code it governs.
+  - **Why of a change**: the commit message or MR description. These serve review only, so never keep a lasting reason only there.
+  - **Code comment**: last resort. Use one only for a reason a reader would get wrong at that exact line, such as an upstream workaround (with a link) or a deliberate ordering or lock.
+- **Never comment** on any of these:
+  - What the code or a field already says.
+  - History, such as "now", "changed to" or ticket references.
+  - Anything already stated in the docs.
+- **Before finishing**, reread every comment you added and delete those that fail these rules. In review, such a comment is a finding. Fix it by deleting the comment or moving its content into the code or the docs, not by rewording it.
+- A repository's AGENTS.md rule that requires a specific comment wins.
+
 ## Writing MRs and Docs
 
 - Base MR/PR descriptions on the actual diff vs target, not session rework.
 - MR/PR descriptions: start with a TL;DR of a few bullets, from the user's perspective. The user is the end user, or the user of the interface that changes.
 - Avoid mentioning modules, vars, function names in in-code docs (moduledocs, docs etc). If you do always wrap them in `backticks`.
-- Comments explain why. Explain what only when the code cannot show it clearly, such as a complex algorithm or a non-obvious workaround. A comment that restates the code, narrates the change ("now", "new", "changed to") or cites a ticket or conversation is a low finding, and its fix is to delete it, not to reword it. A link to an upstream source is OK when it explains a workaround.
 - Docs/comments: don't lean on naming functions/modules. Keep them self-contained, no defensive hypotheticals.
 - @moduledoc/@doc: The first line should ALWAYS be a short, title-like description. Leave an empty line, then the rest.
-- LOCAL docs first: use @doc (public functions) or a code comment (private functions or inline context) to document small business particularities/hacks.
 - Human-facing summaries (notes, reports, project pages): no code references (backticks, field names, internal labels). Link every ticket and MR, with its title or a short description of the task as the link text. No bare IDs.
 - NEVER post a reply to an MR/PR comment without my explicit approval. Applies to bot threads (Bugbot etc) too. Draft the reply, show it to me, wait. Same for resolving threads.
 - Replies on my behalf: no praise, thanks or feelings ("thanks", "good catch", "sorry"), unless I ask.
