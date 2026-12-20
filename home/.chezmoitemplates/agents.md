@@ -74,3 +74,11 @@ A server listed as "still connecting" (not absent, not "requires authentication"
 
 - `cd` is aliased to zoxide's `z`. Use `builtin cd` when you need the real one. Never `builtin mix` — `mix` isn't a shell builtin.
 - `rtk history.db` is the source of truth for rtk-proxied commands. Query it, don't mine transcripts.
+
+### Linux builds and container tests
+
+- Reuse the shared ARM64 Lima VM `dev`. Check `limactl list dev` first. Run `limactl start dev` only if stopped. If `limactl` is missing from `PATH`, use `/opt/homebrew/bin/mise exec -- limactl`.
+- Use rootless `nerdctl` and BuildKit without `sudo`. From the project directory: `limactl shell dev nerdctl build -t <project>:<tag> .`.
+- `~/workspace` and `~/.t3/projects` mount read-only at their macOS paths. For tools that write to the source tree, copy the project to a temporary directory inside the VM.
+- Use unique names and ports. Remove only your own temporary resources. Keep shared images, volumes and build caches.
+- Run `limactl stop dev` only if you started it and nobody else is using it. If unsure, leave it running.

@@ -8,5 +8,6 @@ go = "1.26.1"
 node = "latest"
 rust = "latest"
 glab = "1.130.0"
+lima = "latest"
 
 [env]

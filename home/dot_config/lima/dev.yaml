@@ -1,0 +1,23 @@
+minimumLimaVersion: 2.0.0
+base:
+  - template:_images/ubuntu-26.04
+
+vmType: vz
+arch: aarch64
+cpus: 4
+memory: 6GiB
+disk: 60GiB
+
+mountType: virtiofs
+mounts:
+  - location: ~/workspace
+    writable: false
+  - location: ~/.t3/projects
+    writable: false
+
+ssh:
+  forwardAgent: false
+
+containerd:
+  system: false
+  user: true

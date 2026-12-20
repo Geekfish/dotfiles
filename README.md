@@ -15,6 +15,7 @@
         - [Machine with the old symlinked dotfiles](#machine-with-the-old-symlinked-dotfiles)
         - [Everyday use](#everyday-use)
         - [Setup scripts](#setup-scripts)
+        - [Linux dev VM](#linux-dev-vm)
         - [Agent plugins](#agent-plugins)
         - [Agent instructions](#agent-instructions)
         - [GPG](#gpg)
@@ -123,6 +124,21 @@ chezmoi apply
 - **Herdr plugins:** installs the Herdr plugins listed in the script that are missing. Herdr keeps its own plugin state, so the repo only lists the plugins.
 - **Agent plugins:** adds the agent-plugins marketplace and installs its plugins in Claude Code and Codex. Runs again when the plugin list changes.
 - **Completions:** generates Heroku and Poetry completions into `~/.zfunc`, once per machine.
+
+### Linux dev VM
+
+On Apple Silicon, create the Ubuntu ARM64 VM once after applying the dotfiles:
+
+```zsh
+mise install lima
+limactl start -y --name=dev ~/.config/lima/dev.yaml
+```
+
+Lima copies the [template](home/dot_config/lima/dev.yaml) at creation. Use `limactl edit dev` to change an existing VM.
+
+Run `limactl start dev` when needed. From a project in `~/workspace` or `~/.t3/projects`, run `limactl shell dev nerdctl build -t myapp .` without `sudo`. Both directories are read-only in the VM. Use the guest home for writable files.
+
+`limactl stop dev` frees memory and keeps images, volumes and build caches.
 
 ### Agent plugins
 
